@@ -1,0 +1,65 @@
+/* Orchard English — generated from tokens.json */
+:root, [data-theme="light"] {
+  --paper: #f8f8f1;
+  --surface: #ffffff;
+  --surface-sunken: #efeee6;
+  --ink: #191616;
+  --ink-muted: #6b6762;
+  --on-ink: #ffffff;
+  --on-fill: var(--ink);
+  --line: #e2e1d8;
+  --line-strong: #87837a;
+  --accent: #9772ff;
+  --accent-strong: #7048ec;
+  --accent-soft: #efe9ff;
+  --periwinkle: #7785ff;
+  --orange: #ff8c52;
+  --pink: #e770f0;
+  --lime: #ced11e;
+  --lime-soft: #f4f5d2;
+  --success: #2a7134;
+  --success-soft: #e2f3e1;
+  --danger: #b3342a;
+  --danger-soft: #fce4e1;
+  --feature-muted: #c9c5bf;
+  --feature-line: #3a3535;
+  --shadow-lift: 0 14px 30px -12px rgba(25, 22, 22, 0.35);
+  --shadow-float: 0 10px 30px rgba(25, 22, 22, 0.25);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-14: 56px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 600ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --font-display: Unbounded, "Arial Black", system-ui, sans-serif;
+  --font-body: Ubuntu, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-phonetic: "Charis SIL", "Doulos SIL", "Noto Serif", "Times New Roman", serif;
+}
+.display-xl { font-family: var(--font-display); font-size: 54px; line-height: 58px; font-weight: 500; letter-spacing: -0.02em; }
+.display-lg { font-family: var(--font-display); font-size: 40px; line-height: 46px; font-weight: 500; letter-spacing: -0.015em; }
+.heading-lg { font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 500; letter-spacing: -0.01em; }
+.heading-md { font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 500; }
+.heading-sm { font-family: var(--font-display); font-size: 18px; line-height: 24px; font-weight: 500; }
+.number-lg { font-family: var(--font-display); font-size: 48px; line-height: 48px; font-weight: 500; }
+.number-md { font-family: var(--font-display); font-size: 26px; line-height: 30px; font-weight: 600; }
+.label { font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 500; }
+.body-lg { font-family: var(--font-body); font-size: 18px; line-height: 28px; font-weight: 400; }
+.body { font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-strong { font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 500; }
+.body-sm { font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: 400; }
+.caption { font-family: var(--font-body); font-size: 12px; line-height: 16px; font-weight: 500; }
+.ipa { font-family: var(--font-phonetic); font-size: 16px; line-height: 24px; font-weight: 400; }
