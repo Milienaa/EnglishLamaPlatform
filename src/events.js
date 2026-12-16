@@ -29,6 +29,7 @@ document.addEventListener("click", e=>{
   const lid = curLesson();
   const d = t.dataset;
   if (d.lang){ setLang(d.lang); return; }
+  if (d.startCheck){ toast(tx("checkSoon")); return; }
   if (d.themeSet){ setTheme(d.themeSet); return; }
   if (d.say !== undefined){ t.classList.add("is-playing"); TTS.say(d.say, {rate: d.rate?parseFloat(d.rate):.9, onend:()=>t.classList.remove("is-playing")}); return; }
   if (d.openModule){ openModules[d.openModule]=true; courseLevel="A1"; setTimeout(()=>{ const el=document.getElementById("mod-"+d.openModule); if(el) el.scrollIntoView({block:"start"}); },60); return; }

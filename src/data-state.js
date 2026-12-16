@@ -90,12 +90,12 @@ const MODULES = [
 ];
 
 const CHECKPOINTS = [
-  {id:"A1.1", after:"m2", cover:"M1–M2", evidence:"Introductions, names, personal information, basic questions"},
-  {id:"A1.2", after:"m4", cover:"M3–M4", evidence:"Objects, articles, demonstratives, family and descriptions"},
-  {id:"A1.3", after:"m6", cover:"M5–M6", evidence:"Food, Present Simple, jobs and routines"},
-  {id:"A1.4", after:"m8", cover:"M7–M8", evidence:"Free time, questions, abilities and preferences"},
-  {id:"A1.5", after:"m10", cover:"M9–M10", evidence:"Present Continuous, places, there is/are, was/were"},
-  {id:"A1 Final", after:"m12", cover:"M11–M12 + повторення", coverEn:"M11–M12 + review", evidence:"Past Simple and integrated A1 communication"}
+  {id:"A1.1", after:"m2", canEn:"I can introduce myself", canUk:"Я можу розповісти про себе", cover:"M1–M2", evidence:"Introductions, names, personal information, basic questions"},
+  {id:"A1.2", after:"m4", canEn:"I can describe my family and home", canUk:"Я можу описати сім'ю та дім", cover:"M3–M4", evidence:"Objects, articles, demonstratives, family and descriptions"},
+  {id:"A1.3", after:"m6", canEn:"I can talk about my day", canUk:"Я можу розповісти про свій день", cover:"M5–M6", evidence:"Food, Present Simple, jobs and routines"},
+  {id:"A1.4", after:"m8", canEn:"I can talk about my hobbies", canUk:"Я можу говорити про хобі", cover:"M7–M8", evidence:"Free time, questions, abilities and preferences"},
+  {id:"A1.5", after:"m10", canEn:"I can say what's happening", canUk:"Я можу описати, що відбувається", cover:"M9–M10", evidence:"Present Continuous, places, there is/are, was/were"},
+  {id:"A1 Final", after:"m12", final:true, canEn:"I can tell a short story", canUk:"Я можу розповісти коротку історію", cover:"M11–M12 + повторення", coverEn:"M11–M12 + review", evidence:"Past Simple and integrated A1 communication"}
 ];
 
 const STAGES = [
@@ -202,7 +202,7 @@ const HOMEWORK = ["Review all greetings.","Say your introduction aloud three tim
 const LS_KEY = "englishlama-v1";
 const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const addDays = (iso,n) => { const d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
-function freshState(){ return {v:1, lang:"en", theme:"dark", name:"", goal:15, onboarded:false, updatedAt:0, days:{}, lessons:{}, words:{}}; }
+function freshState(){ return {v:1, lang:"en", theme:"dark", name:"", goal:15, onboarded:false, updatedAt:0, days:{}, lessons:{}, words:{}, checks:{}}; }
 let S = freshState();
 try { const raw = localStorage.getItem(LS_KEY); if (raw) S = Object.assign(freshState(), JSON.parse(raw)); } catch(e) {}
 

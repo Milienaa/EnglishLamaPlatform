@@ -95,6 +95,11 @@ const I18N = {
     pressFinish: "Press <b>Finish lesson</b> to save your result.",
     resRequired: "Required", resFree: "Free", resCheck: "Needs checking", resExtra: "Extra", resOptional: "Optional",
     ttsNo: "Your browser doesn't support audio playback.", ttsFail: "Couldn't play the audio.",
+    // check yourself (checkpoints, in the student's words)
+    checkYourself: "Check yourself", checkFinal: "Final check · A1", afterModules: "After modules {a}–{b}", afterAll: "After all 12 modules",
+    checkMeta: "About 20 min · speaking, listening, reading, writing", checkProgress: "{a} of {b} lessons done",
+    checkLocked: "Opens when the lessons are done", checkStart: "Start the check", checkPassed: "Passed", checkSoon: "The check is coming soon.",
+    badgesH: "Badges", badgesNote: "Pass a check to earn a badge.",
     // dialogs
     welcome: "Welcome to EnglishLama", yourProfile: "Your profile",
     welcomeText: "A self-study English course from A1 to B1.",
@@ -180,6 +185,10 @@ const I18N = {
     pressFinish: "Натисніть <b>Завершити урок</b>, щоб зберегти результат.",
     resRequired: "Обов'язково", resFree: "Безкоштовно", resCheck: "Потребує перевірки", resExtra: "Додатково", resOptional: "Необов'язково",
     ttsNo: "Ваш браузер не підтримує озвучення.", ttsFail: "Не вдалося відтворити звук.",
+    checkYourself: "Перевір себе", checkFinal: "Фінальна перевірка · A1", afterModules: "Після модулів {a}–{b}", afterAll: "Після всіх 12 модулів",
+    checkMeta: "≈20 хв · говоріння, аудіювання, читання, письмо", checkProgress: "{a} з {b} уроків пройдено",
+    checkLocked: "Відкриється після уроків", checkStart: "Почати перевірку", checkPassed: "Пройдено", checkSoon: "Перевірка скоро з'явиться.",
+    badgesH: "Нагороди", badgesNote: "Пройдіть перевірку, щоб отримати нагороду.",
     welcome: "Вітаємо в EnglishLama", yourProfile: "Ваш профіль",
     welcomeText: "Курс англійської від A1 до B1 для самостійного навчання.",
     editText: "Змініть ім'я або денну мету.", nameLabel: "Ваше ім'я", goalLabel: "Скільки хвилин на день?",

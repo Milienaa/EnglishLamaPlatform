@@ -371,3 +371,21 @@ a.oe-card:hover .oe-card__arrow { background: var(--accent); color: var(--on-acc
 .oe-setting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
 .oe-setting:last-child { border-bottom: 0; }
 .oe-setting b { font-weight: 700; }
+
+/* ---------- Check yourself (checkpoint) card & badges ---------- */
+.oe-check-card { background: transparent; border: 1.5px dashed var(--line-strong); }
+.oe-check-card.is-open { background: var(--accent-soft); border: 1.5px solid var(--accent); }
+.oe-check-card .oe-card__foot { background: var(--surface-sunken); }
+.oe-check-card.is-open .oe-card__foot { background: var(--surface); }
+.oe-check-card__llama { width: 56px; height: 56px; flex: none; margin: -6px -4px -10px 0; filter: grayscale(1); opacity: 0.55; }
+.oe-check-card.is-open .oe-check-card__llama { filter: none; opacity: 1; }
+.oe-inline-icon { width: 14px; height: 14px; vertical-align: -2px; }
+.oe-check-row { margin-top: var(--space-6); }
+.oe-badges { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4); }
+.oe-badge-item { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; color: var(--ink-muted); }
+.oe-badge-item__disc { display: grid; place-items: center; width: 76px; height: 76px; border-radius: var(--radius-pill); background: var(--surface-sunken); border: 1.5px dashed var(--line-strong); }
+.oe-badge-item__disc img { width: 52px; height: 52px; filter: grayscale(1); opacity: 0.4; }
+.oe-badge-item.is-earned { color: var(--ink); }
+.oe-badge-item.is-earned .oe-badge-item__disc { background: var(--accent-soft); border: 2px solid var(--accent); }
+.oe-badge-item.is-earned .oe-badge-item__disc img { filter: none; opacity: 1; }
+@media (max-width: 860px) { .oe-badges { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

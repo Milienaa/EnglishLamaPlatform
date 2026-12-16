@@ -460,6 +460,24 @@ a.oe-card:hover .oe-card__arrow { background: var(--accent); color: var(--on-acc
 .oe-setting:last-child { border-bottom: 0; }
 .oe-setting b { font-weight: 700; }
 
+/* ---------- Check yourself (checkpoint) card & badges ---------- */
+.oe-check-card { background: transparent; border: 1.5px dashed var(--line-strong); }
+.oe-check-card.is-open { background: var(--accent-soft); border: 1.5px solid var(--accent); }
+.oe-check-card .oe-card__foot { background: var(--surface-sunken); }
+.oe-check-card.is-open .oe-card__foot { background: var(--surface); }
+.oe-check-card__llama { width: 56px; height: 56px; flex: none; margin: -6px -4px -10px 0; filter: grayscale(1); opacity: 0.55; }
+.oe-check-card.is-open .oe-check-card__llama { filter: none; opacity: 1; }
+.oe-inline-icon { width: 14px; height: 14px; vertical-align: -2px; }
+.oe-check-row { margin-top: var(--space-6); }
+.oe-badges { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4); }
+.oe-badge-item { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; color: var(--ink-muted); }
+.oe-badge-item__disc { display: grid; place-items: center; width: 76px; height: 76px; border-radius: var(--radius-pill); background: var(--surface-sunken); border: 1.5px dashed var(--line-strong); }
+.oe-badge-item__disc img { width: 52px; height: 52px; filter: grayscale(1); opacity: 0.4; }
+.oe-badge-item.is-earned { color: var(--ink); }
+.oe-badge-item.is-earned .oe-badge-item__disc { background: var(--accent-soft); border: 2px solid var(--accent); }
+.oe-badge-item.is-earned .oe-badge-item__disc img { filter: none; opacity: 1; }
+@media (max-width: 860px) { .oe-badges { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
 /* ===== src/styles/layout.css ===== */
 /* EnglishLama — page layout only. Arranges design-system components; every value is a token. */
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
@@ -542,6 +560,10 @@ p, li, .oe-card__text, .oe-feature__text, .oe-streak__hint, .oe-line__text, .oe-
   .oe-card--lg .oe-card__foot { gap: var(--space-3); }
   .section-head { align-items: flex-start; }
 }
+/* course grid: two modules, then a "Check yourself" card */
+.grid-cards--course { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 820px) { .grid-cards--course { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-cards--course .oe-check-card { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .grid-cards--course { grid-template-columns: 1fr; } }
 
 </style>
 </head>
@@ -652,6 +674,11 @@ const I18N = {
     pressFinish: "Press <b>Finish lesson</b> to save your result.",
     resRequired: "Required", resFree: "Free", resCheck: "Needs checking", resExtra: "Extra", resOptional: "Optional",
     ttsNo: "Your browser doesn't support audio playback.", ttsFail: "Couldn't play the audio.",
+    // check yourself (checkpoints, in the student's words)
+    checkYourself: "Check yourself", checkFinal: "Final check · A1", afterModules: "After modules {a}–{b}", afterAll: "After all 12 modules",
+    checkMeta: "About 20 min · speaking, listening, reading, writing", checkProgress: "{a} of {b} lessons done",
+    checkLocked: "Opens when the lessons are done", checkStart: "Start the check", checkPassed: "Passed", checkSoon: "The check is coming soon.",
+    badgesH: "Badges", badgesNote: "Pass a check to earn a badge.",
     // dialogs
     welcome: "Welcome to EnglishLama", yourProfile: "Your profile",
     welcomeText: "A self-study English course from A1 to B1.",
@@ -737,6 +764,10 @@ const I18N = {
     pressFinish: "Натисніть <b>Завершити урок</b>, щоб зберегти результат.",
     resRequired: "Обов'язково", resFree: "Безкоштовно", resCheck: "Потребує перевірки", resExtra: "Додатково", resOptional: "Необов'язково",
     ttsNo: "Ваш браузер не підтримує озвучення.", ttsFail: "Не вдалося відтворити звук.",
+    checkYourself: "Перевір себе", checkFinal: "Фінальна перевірка · A1", afterModules: "Після модулів {a}–{b}", afterAll: "Після всіх 12 модулів",
+    checkMeta: "≈20 хв · говоріння, аудіювання, читання, письмо", checkProgress: "{a} з {b} уроків пройдено",
+    checkLocked: "Відкриється після уроків", checkStart: "Почати перевірку", checkPassed: "Пройдено", checkSoon: "Перевірка скоро з'явиться.",
+    badgesH: "Нагороди", badgesNote: "Пройдіть перевірку, щоб отримати нагороду.",
     welcome: "Вітаємо в EnglishLama", yourProfile: "Ваш профіль",
     welcomeText: "Курс англійської від A1 до B1 для самостійного навчання.",
     editText: "Змініть ім'я або денну мету.", nameLabel: "Ваше ім'я", goalLabel: "Скільки хвилин на день?",
@@ -873,12 +904,12 @@ const MODULES = [
 ];
 
 const CHECKPOINTS = [
-  {id:"A1.1", after:"m2", cover:"M1–M2", evidence:"Introductions, names, personal information, basic questions"},
-  {id:"A1.2", after:"m4", cover:"M3–M4", evidence:"Objects, articles, demonstratives, family and descriptions"},
-  {id:"A1.3", after:"m6", cover:"M5–M6", evidence:"Food, Present Simple, jobs and routines"},
-  {id:"A1.4", after:"m8", cover:"M7–M8", evidence:"Free time, questions, abilities and preferences"},
-  {id:"A1.5", after:"m10", cover:"M9–M10", evidence:"Present Continuous, places, there is/are, was/were"},
-  {id:"A1 Final", after:"m12", cover:"M11–M12 + повторення", coverEn:"M11–M12 + review", evidence:"Past Simple and integrated A1 communication"}
+  {id:"A1.1", after:"m2", canEn:"I can introduce myself", canUk:"Я можу розповісти про себе", cover:"M1–M2", evidence:"Introductions, names, personal information, basic questions"},
+  {id:"A1.2", after:"m4", canEn:"I can describe my family and home", canUk:"Я можу описати сім'ю та дім", cover:"M3–M4", evidence:"Objects, articles, demonstratives, family and descriptions"},
+  {id:"A1.3", after:"m6", canEn:"I can talk about my day", canUk:"Я можу розповісти про свій день", cover:"M5–M6", evidence:"Food, Present Simple, jobs and routines"},
+  {id:"A1.4", after:"m8", canEn:"I can talk about my hobbies", canUk:"Я можу говорити про хобі", cover:"M7–M8", evidence:"Free time, questions, abilities and preferences"},
+  {id:"A1.5", after:"m10", canEn:"I can say what's happening", canUk:"Я можу описати, що відбувається", cover:"M9–M10", evidence:"Present Continuous, places, there is/are, was/were"},
+  {id:"A1 Final", after:"m12", final:true, canEn:"I can tell a short story", canUk:"Я можу розповісти коротку історію", cover:"M11–M12 + повторення", coverEn:"M11–M12 + review", evidence:"Past Simple and integrated A1 communication"}
 ];
 
 const STAGES = [
@@ -985,7 +1016,7 @@ const HOMEWORK = ["Review all greetings.","Say your introduction aloud three tim
 const LS_KEY = "englishlama-v1";
 const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const addDays = (iso,n) => { const d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
-function freshState(){ return {v:1, lang:"en", theme:"dark", name:"", goal:15, onboarded:false, updatedAt:0, days:{}, lessons:{}, words:{}}; }
+function freshState(){ return {v:1, lang:"en", theme:"dark", name:"", goal:15, onboarded:false, updatedAt:0, days:{}, lessons:{}, words:{}, checks:{}}; }
 let S = freshState();
 try { const raw = localStorage.getItem(LS_KEY); if (raw) S = Object.assign(freshState(), JSON.parse(raw)); } catch(e) {}
 
@@ -1237,6 +1268,35 @@ function moduleCard(m){
   </a>`;
 }
 
+/* "Check yourself": a checkpoint in the student's words; locked until its modules' lessons are done */
+const checkCan = c => lang()==="uk" ? c.canUk : c.canEn;
+function checkInfo(c){
+  const idx = MODULES.findIndex(m=>m.id===c.after);
+  const mods = c.final ? MODULES : MODULES.slice(idx-1, idx+1);
+  const total = mods.length*5;
+  const done = mods.reduce((a,m)=>a+moduleDone(m),0);
+  const passed = !!(S.checks && S.checks[c.id]);
+  return {mods, total, done, passed, open: done>=total};
+}
+function checkCard(c){
+  const k = checkInfo(c);
+  const when = c.final ? t("afterAll") : t("afterModules",{a:k.mods[0].n, b:k.mods[1].n});
+  const state = k.passed ? `<span class="oe-badge oe-badge--done">${ICON.check} ${t("checkPassed")}</span>`
+    : k.open ? `<button class="oe-btn oe-btn--primary oe-btn--sm" data-start-check="${esc(c.id)}">${t("checkStart")}</button>`
+    : `<div class="grow stack-sm"><div class="oe-progress"><span style="width:${Math.round(k.done/k.total*100)}%"></span></div><span class="body-sm oe-muted oe-nums">${ICON.lock.replace('aria-hidden','class="oe-inline-icon" aria-hidden')} ${t("checkProgress",{a:k.done,b:k.total})}</span></div>`;
+  return `<section class="oe-card oe-check-card ${k.open||k.passed?"is-open":""} ${c.final?"is-final":""}" aria-label="${esc(t("checkYourself"))}: ${esc(checkCan(c))}">
+    <div class="oe-card__body"><div class="oe-card__head"><span class="oe-card__label">${c.final?t("checkFinal"):t("checkYourself")}</span><img class="oe-check-card__llama" src="${LLAMA_SRC}" alt="" width="56" height="56"></div>
+      <h3 class="oe-card__title">${typo(esc(checkCan(c)))}</h3>
+      <p class="oe-card__text">${typo(when)} · ${t("checkMeta")}</p></div>
+    <div class="oe-card__foot">${state}</div>
+  </section>`;
+}
+/* modules with a check card after every two of them */
+const moduleGrid = () => `<div class="grid-cards grid-cards--course">${MODULES.map(m=>{ const c=CHECKPOINTS.find(x=>x.after===m.id); return moduleCard(m)+(c?checkCard(c):""); }).join("")}</div>`;
+function badgeList(){
+  return `<div class="oe-badges">${CHECKPOINTS.map(c=>{ const p = !!(S.checks && S.checks[c.id]); return `<div class="oe-badge-item ${p?"is-earned":""}"><span class="oe-badge-item__disc"><img src="${LLAMA_SRC}" alt="" width="48" height="48"></span><span class="body-sm">${typo(esc(checkCan(c)))}</span></div>`; }).join("")}</div>`;
+}
+
 /* StreakCard */
 function streakCard(){
   const n = streak(), td = today();
@@ -1302,7 +1362,7 @@ function renderHome(){
   </div>
   <section class="section">
     <div class="section-head"><div><span class="oe-kicker">${t("levelA1")}</span><h2 class="heading-lg">${t("modulesLessons")}</h2></div><a class="oe-btn oe-btn--outline oe-btn--sm" href="#course">${t("fullProgram")}</a></div>
-    <div class="grid-cards">${MODULES.map(moduleCard).join("")}</div>
+    ${moduleGrid()}
   </section>
   <section class="section oe-feature">
     <div><span class="oe-kicker">${t("goalKicker")}</span><h2 class="oe-feature__title">${t("goalTitle")}</h2><p class="oe-feature__text">${t("goalText")}</p></div>
@@ -1323,9 +1383,7 @@ function renderCourse(){
         ${stats(`<div><b class="oe-nums is-accent">${lessonsCompleted()}</b><span>${t("lessonsCompleted")}</span></div>`)}
       </section>
       <section class="section"><div class="section-head"><h2 class="heading-lg">${t("modulesH")}</h2><span class="body-sm oe-muted">${t("modulesHint")}</span></div>
-        <div class="grid-cards">${MODULES.map(moduleCard).join("")}</div></section>
-      <section class="section"><div class="section-head"><h2 class="heading-lg">${t("checkpointsH")}</h2><span class="body-sm oe-muted">${t("checkpointsHint")}</span></div>
-        <div class="oe-checkpoint-list">${CHECKPOINTS.map(c=>`<div><b>${c.id}</b><span class="body-sm"><b style="font-family:var(--font-body)">${esc(loc(c,"cover"))}</b> · ${esc(c.evidence)}</span><span class="oe-badge">${ICON.lock} ${t("opensLater")}</span></div>`).join("")}</div></section>`;
+        ${moduleGrid()}</section>`;
   } else {
     body = `<section class="oe-feature" style="margin-top:var(--space-8)">
         <div><span class="oe-kicker">${lv.id} · ${lvName}</span><h2 class="oe-feature__title">${esc(loc(lv,"purpose"))}</h2><p class="oe-feature__text">${esc(loc(lv,"cando"))}</p><div class="row" style="margin-top:var(--space-5)"><span class="oe-badge oe-badge--info">${t("mapSoon")}</span></div></div>
@@ -1353,7 +1411,7 @@ function renderModule(mid){
     <div class="oe-card__foot"><div class="oe-statline"><div><b class="oe-nums">5</b><span>${t("lessonsWord2")}</span></div><div><b class="oe-nums">${done}</b><span>${t("lessonsDoneWord")}</span></div><div><b class="oe-nums">~3</b><span>${t("hoursApprox")}</span></div><div><b>A1</b><span>${t("levelWord")}</span></div></div></div>
   </div>
   <div class="oe-lesson-list section" style="margin-top:var(--space-8)">${lessons}</div>
-  ${cp?`<div class="oe-checkpoint" style="margin-top:var(--space-6)"><span class="oe-checkpoint__icon">${ICON.flag}</span><div><b>${t("checkpoint")} ${cp.id}</b> · ${esc(loc(cp,"cover"))}<br><span class="body-sm oe-muted">${esc(cp.evidence)}. ${t("cpOpens",{m:cp.cover.split(" ")[0]})}</span></div></div>`:""}
+  ${cp?`<div class="oe-check-row">${checkCard(cp)}</div>`:""}
   <div class="spread" style="margin-top:var(--space-8)">
     ${m.n>1?`<a class="oe-btn oe-btn--outline oe-btn--sm" href="#module-m${m.n-1}">${ICON.backArrow}${t("module")} ${m.n-1}</a>`:"<span></span>"}
     ${m.n<12?`<a class="oe-btn oe-btn--outline oe-btn--sm" href="#module-m${m.n+1}">${t("module")} ${m.n+1}${ICON.arrow}</a>`:""}
@@ -1430,10 +1488,9 @@ function renderProgress(){
       ${l1?`<div class="spread"><div><b>${t("lesson")} 1 · Hello! Nice to meet you.</b><div class="body-sm oe-muted">${t("module")} 1 · First Contact</div></div>${statusBadge("a1-m1-l1")}</div>
         <div class="oe-statline"><div><b class="oe-nums">${quiz==null?"–":quiz+"/6"}</b><span>${t("quickQuiz")}</span></div><div><b>${fin&&fin.checked?(fin.pass?t("yes"):t("no")):"–"}</b><span>${t("finalChallenge")}</span></div></div>`
         :`<p class="oe-muted">${t("startToSee")}</p><a class="oe-btn oe-btn--primary oe-btn--sm" href="#lesson-a1-m1-l1" style="align-self:flex-start">${t("startLesson1")}</a>`}
-      <h3 class="heading-sm" style="margin-top:var(--space-3)">${t("checkpointsH")}</h3>
-      <div class="oe-checkpoint-list">${CHECKPOINTS.map(c=>`<div style="grid-template-columns:90px 1fr auto"><b>${c.id}</b><span class="body-sm oe-muted">${esc(loc(c,"cover"))}</span><span class="oe-badge">${t("ahead")}</span></div>`).join("")}</div>
     </section>
   </div>
+  <section class="oe-panel oe-panel--stack section" style="margin-top:var(--space-6)"><div class="spread"><h2 class="heading-md">${t("badgesH")}</h2><span class="body-sm oe-muted">${t("badgesNote")}</span></div>${badgeList()}</section>
   <section class="oe-panel section" style="margin-top:var(--space-6)"><h2 class="heading-md">${t("settings")}</h2>
     <div class="oe-setting"><b>${t("language")}</b>${seg("data-lang", lang(), [["en","English"],["uk","Українська"]])}</div>
     <div class="oe-setting"><b>${t("theme")}</b>${seg("data-theme-set", S.theme==="light"?"light":"dark", [["dark",t("dark")],["light",t("light")]])}</div>
@@ -1777,6 +1834,7 @@ document.addEventListener("click", e=>{
   const lid = curLesson();
   const d = t.dataset;
   if (d.lang){ setLang(d.lang); return; }
+  if (d.startCheck){ toast(tx("checkSoon")); return; }
   if (d.themeSet){ setTheme(d.themeSet); return; }
   if (d.say !== undefined){ t.classList.add("is-playing"); TTS.say(d.say, {rate: d.rate?parseFloat(d.rate):.9, onend:()=>t.classList.remove("is-playing")}); return; }
   if (d.openModule){ openModules[d.openModule]=true; courseLevel="A1"; setTimeout(()=>{ const el=document.getElementById("mod-"+d.openModule); if(el) el.scrollIntoView({block:"start"}); },60); return; }
