@@ -28,7 +28,7 @@ const I18N = {
     streakHint0: "Finish one lesson step to start your streak.", streakHintDone: "Today's done. See you tomorrow.", streakHintGo: "Study today to keep your streak going.",
     dayNames: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], dayStudied: ", studied", dayToday: ", today",
     // home
-    hi: "Hi, {name}!", heroTitle: "English from\u00A0A1\u00A0to\u00A0B1.", heroTitle2: "Every\u00A0day, one\u00A0step\u00A0closer.",
+    hi: "Hi, {name}!", heroTitle: "English<br>from\u00A0A1\u00A0to\u00A0B1.", heroTitle2: "Every\u00A0day,<br>one\u00A0step\u00A0closer.",
     heroText: "Short lessons, exercises with instant feedback and word review. No teacher needed, no rush.",
     startFirst: "Start the first lesson", continueStudy: "Continue learning", courseProgram: "Course programme",
     planToday: "Today's plan", planMinutes: "{n} minutes of English", planLesson: "lesson, or one part of it",
@@ -123,7 +123,7 @@ const I18N = {
     streakTitle: "Серія днів", inARow: "поспіль",
     streakHint0: "Пройдіть один крок уроку, щоб почати серію.", streakHintDone: "Сьогодні вже зараховано. Повертайтеся завтра.", streakHintGo: "Позаймайтеся сьогодні, щоб не перервати серію.",
     dayNames: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"], dayStudied: ", є навчання", dayToday: ", сьогодні",
-    hi: "Привіт, {name}!", heroTitle: "Англійська від\u00A0A1\u00A0до\u00A0B1.", heroTitle2: "Щодня\u00A0– на\u00A0крок\u00A0ближче.",
+    hi: "Привіт, {name}!", heroTitle: "Англійська<br>від\u00A0A1\u00A0до\u00A0B1.", heroTitle2: "Щодня\u00A0–<br>на\u00A0крок\u00A0ближче.",
     heroText: "Короткі уроки, вправи з миттєвою перевіркою та повторення слів. Без викладача і без поспіху.",
     startFirst: "Почати перший урок", continueStudy: "Продовжити навчання", courseProgram: "Програма курсу",
     planToday: "План на сьогодні", planMinutes: "{n} хвилин англійської", planLesson: "урок або один його етап",
