@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171614">
 <title>EnglishLama</title>
+<script>/* apply the saved theme and language before the first paint (no dark flash for light-theme users) */
+try { var s = JSON.parse(localStorage.getItem("englishlama-v1") || "{}"); if (s.theme === "light") { document.documentElement.setAttribute("data-theme", "light"); document.querySelector('meta[name="theme-color"]').setAttribute("content", "#F4F2EF"); } if (s.lang === "uk") document.documentElement.lang = "uk"; } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=PT+Serif:ital@0;1&family=Charis+SIL:wght@400&display=swap" rel="stylesheet">
