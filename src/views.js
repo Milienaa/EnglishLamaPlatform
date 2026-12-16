@@ -330,7 +330,11 @@ function renderModule(mid){
   return `<a class="back-link" href="${back}">${ICON.backArrow}${backLabel(back)}</a>
   <div class="oe-card oe-card--soft oe-card--lg">
     <div class="oe-card__body"><div class="oe-card__head"><span class="oe-card__label">${t("moduleOf",{n:m.n})}</span>${MARK}</div><h1 class="oe-card__title">${esc(m.title)}</h1><p class="oe-card__text">${moduleText(m)}</p></div>
-    <div class="oe-card__foot"><div class="oe-statline"><div><b class="oe-nums">5</b><span>${t("lessonsWord2")}</span></div><div><b class="oe-nums">${done}</b><span>${t("lessonsDoneWord")}</span></div><div><b class="oe-nums">~3</b><span>${t("hoursApprox")}</span></div><div><b>A1</b><span>${t("levelWord")}</span></div></div></div>
+    <dl class="oe-card__foot oe-specs">
+      <div><dt>${t("lessonsCompleted")}</dt><dd class="oe-nums">${done}<small>/5</small></dd></div>
+      <div><dt>${t("hoursApprox")}</dt><dd class="oe-nums"><small>≈</small>3</dd></div>
+      <div><dt>${t("levelWord")}</dt><dd>A1</dd></div>
+    </dl>
   </div>
   <div class="oe-lesson-list section" style="margin-top:var(--space-8)">${lessons}</div>
   ${cp?`<div class="oe-check-row">${checkCard(cp, true)}</div>`:""}
