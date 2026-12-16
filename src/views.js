@@ -286,7 +286,7 @@ function renderHome(){
   </section>
   <section class="section oe-feature">
     <div><span class="oe-kicker">${t("goalKicker")}</span><h2 class="oe-feature__title">${t("goalTitle")}</h2><p class="oe-feature__text">${t("goalText")}</p></div>
-    <div class="oe-feature__list">${LEVELS[0].outcome.map(o=>`<div>${ICON.check}<span>${esc(o)}</span></div>`).join("")}</div>
+    <div class="oe-feature__list">${(lang()==="uk" ? LEVELS[0].outcomeUk : LEVELS[0].outcome).map(o=>`<div>${ICON.check}<span>${typo(esc(o))}</span></div>`).join("")}</div>
   </section>`;
 }
 

@@ -108,7 +108,6 @@ const I18N = {
     resetQ: "Reset all progress?", resetText: "Your lesson results, word list and streak will be deleted. This can't be undone.", resetDone: "Progress has been reset"
   },
   uk: {
-    tagline: "відчуй любов і комфорт з нами",
     voiceStart: "Видихни. У тебе вийде.",
     voiceMistake: "Майже. Кожна спроба важлива.",
     voiceDone: "Бар’єр подолано. Так тримати.",

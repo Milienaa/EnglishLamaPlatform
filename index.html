@@ -694,7 +694,6 @@ const I18N = {
     resetQ: "Reset all progress?", resetText: "Your lesson results, word list and streak will be deleted. This can't be undone.", resetDone: "Progress has been reset"
   },
   uk: {
-    tagline: "відчуй любов і комфорт з нами",
     voiceStart: "Видихни. У тебе вийде.",
     voiceMistake: "Майже. Кожна спроба важлива.",
     voiceDone: "Бар’єр подолано. Так тримати.",
@@ -824,7 +823,8 @@ const LEVELS = [
    purpose:"Закласти основи щоденного спілкування.", purposeEn:"Build the foundations of everyday communication.",
    candoEn:"Introduce yourself, ask and answer simple questions, share basic personal information, describe familiar people, things and places, talk about your daily routine and simple past events.",
    cando:"Представитися, ставити й відповідати на прості запитання, обмінюватися базовою особистою інформацією, описувати знайомих людей, речі й місця, говорити про розпорядок дня та прості події в минулому.",
-   outcome:["Use familiar everyday expressions and basic phrases","Introduce yourself and others","Ask and answer questions about personal details","Interact simply when the other person speaks slowly and clearly"]},
+   outcome:["Use familiar everyday expressions and basic phrases","Introduce yourself and others","Ask and answer questions about personal details","Interact simply when the other person speaks slowly and clearly"],
+   outcomeUk:["Використовувати знайомі повсякденні вирази та базові фрази","Представляти себе та інших","Ставити запитання про особисту інформацію й відповідати на них","Спілкуватися на простому рівні, коли співрозмовник говорить повільно й чітко"]},
   {id:"A2", name:"Elementary", uk:"Елементарний", modules:8, lessons:40, hours:"70–90",
    purpose:"Розширити самостійне спілкування в знайомих ситуаціях.", purposeEn:"Communicate more independently in familiar situations.",
    candoEn:"Handle routine situations, describe experiences and plans, explain preferences, discuss everyday topics and understand the main point of simple, clear texts and audio.",
@@ -1375,7 +1375,7 @@ function renderHome(){
   </section>
   <section class="section oe-feature">
     <div><span class="oe-kicker">${t("goalKicker")}</span><h2 class="oe-feature__title">${t("goalTitle")}</h2><p class="oe-feature__text">${t("goalText")}</p></div>
-    <div class="oe-feature__list">${LEVELS[0].outcome.map(o=>`<div>${ICON.check}<span>${esc(o)}</span></div>`).join("")}</div>
+    <div class="oe-feature__list">${(lang()==="uk" ? LEVELS[0].outcomeUk : LEVELS[0].outcome).map(o=>`<div>${ICON.check}<span>${typo(esc(o))}</span></div>`).join("")}</div>
   </section>`;
 }
 
