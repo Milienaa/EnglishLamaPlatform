@@ -96,8 +96,8 @@ const statusBadge = (lid) => {
   if (!isAvailable(lid)) return "";   /* all lessons will be open: no "available / coming soon" labels */
   return {new:"", progress:`<span class="oe-badge oe-badge--progress">${t("badgeProgress")}</span>`, review:`<span class="oe-badge oe-badge--review">${t("badgeReview")}</span>`, done:`<span class="oe-badge oe-badge--done">${t("badgeDone")}</span>`}[status(lid)];
 };
-/* module description: Ukrainian title + outcome in UA, the outcome alone in EN */
-const moduleText = m => typo(lang()==="uk" ? `${esc(m.uk)}. ${esc(m.outcome)}.` : `${esc(m.outcome)}.`);
+/* module description: titles stay English, the description follows the language */
+const moduleText = m => typo(`${esc(lang()==="uk" && m.outcomeUk ? m.outcomeUk : m.outcome)}.`);
 const stageName = sg => lang()==="uk" ? `${sg.en} · ${sg.uk}` : sg.en;
 
 /* =========================================================
