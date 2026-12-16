@@ -97,7 +97,7 @@ const statusBadge = (lid) => {
   return {new:`<span class="oe-badge oe-badge--outline">${t("badgeNew")}</span>`, progress:`<span class="oe-badge oe-badge--progress">${t("badgeProgress")}</span>`, review:`<span class="oe-badge oe-badge--review">${t("badgeReview")}</span>`, done:`<span class="oe-badge oe-badge--done">${t("badgeDone")}</span>`}[status(lid)];
 };
 /* module description: Ukrainian title + outcome in UA, the outcome alone in EN */
-const moduleText = m => lang()==="uk" ? `${esc(m.uk)}. ${esc(m.outcome)}.` : `${esc(m.outcome)}.`;
+const moduleText = m => typo(lang()==="uk" ? `${esc(m.uk)}. ${esc(m.outcome)}.` : `${esc(m.outcome)}.`);
 const stageName = sg => lang()==="uk" ? `${sg.en} · ${sg.uk}` : sg.en;
 
 /* =========================================================
@@ -197,7 +197,7 @@ function renderHome(){
     cont = `<a class="oe-card oe-card--soft oe-card--lg" href="#lesson-${nx.id}" aria-label="${esc(label)}: ${esc(C.title)}">
       <div class="oe-card__body"><div class="oe-card__row"><div>
         <span class="oe-card__label">${t("nextLesson")} · ${t("module")} ${nx.m.n} · ${t("lesson")} ${nx.i+1}</span>
-        <h3 class="oe-card__title">${esc(C.title)}</h3><p class="oe-card__text">${esc(C.cando)}</p>
+        <h3 class="oe-card__title">${esc(C.title)}</h3><p class="oe-card__text">${typo(esc(C.cando))}</p>
         <p class="oe-card__voice">${t("voiceStart")}</p></div>
         <img class="oe-card__mascot" src="${LLAMA_SRC}" alt="" width="120" height="120"></div></div>
       <div class="oe-card__foot">
@@ -241,12 +241,12 @@ function renderHome(){
 function renderCourse(){
   const lv = LEVELS.find(l=>l.id===courseLevel);
   const lvName = lang()==="uk" ? `${lv.name} · ${lv.uk}` : lv.name;
-  const tabs = LEVELS.map(l=>`<button data-level="${l.id}" aria-pressed="${l.id===courseLevel}">${l.id} · ${l.name}</button>`).join("");
+  const tabs = LEVELS.map(l=>`<button data-level="${l.id}" aria-pressed="${l.id===courseLevel}"><b>${l.id}</b><span>${l.name}</span></button>`).join("");
   const stats = (last) => `<div class="oe-feature__stats"><div><b class="oe-nums">${lv.modules}</b><span>${t("modulesWord")}</span></div><div><b class="oe-nums">${lv.lessons}</b><span>${t("lessonsWord2")}</span></div><div><b class="oe-nums">${lv.hours}</b><span>${t("hoursStudy")}</span></div>${last}</div>`;
   let body;
   if (courseLevel === "A1"){
     body = `<section class="oe-feature" style="margin-top:var(--space-8)">
-        <div><span class="oe-kicker">A1 · ${lvName}</span><h2 class="oe-feature__title">${esc(loc(lv,"purpose"))}</h2><p class="oe-feature__text">${esc(loc(lv,"cando"))}</p></div>
+        <div><span class="oe-kicker">A1 · ${lvName}</span><h2 class="oe-feature__title">${esc(loc(lv,"purpose"))}</h2><p class="oe-feature__text">${typo(esc(loc(lv,"cando")))}</p></div>
         ${stats(`<div><b class="oe-nums is-accent">${lessonsCompleted()}</b><span>${t("lessonsCompleted")}</span></div>`)}
       </section>
       <section class="section"><div class="section-head"><h2 class="heading-lg">${t("modulesH")}</h2><span class="body-sm oe-muted">${t("modulesHint")}</span></div>
@@ -259,7 +259,7 @@ function renderCourse(){
         ${stats(`<div><b>${ICON.lock.replace('aria-hidden="true"','width="36" height="36" aria-hidden="true"')}</b><span>${t("afterPrev")}</span></div>`)}
       </section>`;
   }
-  return `<div class="spread"><div class="page-head" style="margin:0"><span class="oe-kicker">${t("courseProgram")}</span><h1 class="display-lg">${t("courseTitle")}</h1></div><div class="oe-tabs" role="group" aria-label="${esc(t("levels"))}">${tabs}</div></div>${body}`;
+  return `<div class="spread"><div class="page-head" style="margin:0"><span class="oe-kicker">${t("courseProgram")}</span><h1 class="display-lg">${t("courseTitle")}</h1></div><div class="oe-tabs oe-tabs--levels" role="group" aria-label="${esc(t("levels"))}">${tabs}</div></div>${body}`;
 }
 
 /* ---------- MODULE ---------- */
@@ -271,7 +271,7 @@ function renderModule(mid){
     const id = lessonId(m,i), av = isAvailable(id), st = status(id);
     const C = LESSON_CONTENT[id];
     const act = !av ? "" : st==="done"||st==="review" ? `<a class="oe-btn oe-btn--outline oe-btn--sm" href="#lesson-${id}">${t("stOpen")}</a>` : `<a class="oe-btn oe-btn--primary oe-btn--sm" href="#lesson-${id}">${st==="progress"?t("stContinue"):t("stStart")}</a>`;
-    return `<div class="oe-lesson-row ${av?"":"is-locked"}"><div><h3 class="oe-lesson-row__title"><span class="oe-nums">${t("lesson")} ${(m.n-1)*5+i+1}:</span> ${esc(title)}</h3><p class="oe-lesson-row__text">${esc(d)}</p>${C?`<p class="oe-lesson-row__meta">${esc(loc(C,"time"))} · ${C.skills.join(", ")}</p>`:""}</div><div class="oe-lesson-row__actions">${statusBadge(id)}${act}</div></div>`;
+    return `<div class="oe-lesson-row ${av?"":"is-locked"}"><div><h3 class="oe-lesson-row__title"><span class="oe-nums">${t("lesson")} ${(m.n-1)*5+i+1}:</span> ${esc(title)}</h3><p class="oe-lesson-row__text">${typo(esc(d))}</p>${C?`<p class="oe-lesson-row__meta">${esc(loc(C,"time"))} · ${C.skills.join(", ")}</p>`:""}</div><div class="oe-lesson-row__actions">${statusBadge(id)}${act}</div></div>`;
   }).join("");
   return `<a class="back-link" href="#course">${ICON.backArrow}${t("courseProgram")}</a>
   <div class="oe-card oe-card--soft oe-card--lg">
@@ -389,8 +389,8 @@ function renderLesson(lid){
     <header class="player-top"><div class="oe-wrap">
       <div class="player-top__bar">
         <a class="oe-icon-btn" href="#module-${m.id}" aria-label="${esc(t("closeLesson"))}">${ICON.close}</a>
-        <div class="player-top__title"><b>${esc(C.title)}</b><span class="body-sm oe-muted oe-nums">${t("leftAbout",{m:m.n, l:C.n, n:mins})}</span></div>
-        <div class="row" style="gap:var(--space-2)">${prefButtons()}</div>
+        <div class="player-top__title"><b title="${esc(C.title)}">${esc(C.title)}</b><span class="body-sm oe-muted oe-nums">${t("leftAbout",{m:m.n, l:C.n, n:mins})}</span></div>
+        <div class="row player-prefs" style="gap:var(--space-2)">${prefButtons()}</div>
       </div>
       <nav class="oe-stepper" aria-label="${esc(t("stages"))}">${stageBtns}</nav>
       <div class="player-stage oe-kicker">${stageName(curStage)} · ${t("stepOf",{a:st.step+1,b:C.steps.length})}</div>

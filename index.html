@@ -519,6 +519,30 @@ main.view { padding: var(--space-10) 0 110px; }
 .plan-art { width: 140px; }
 .done-art { width: 200px; }
 
+/* ---------- mobile typography & rhythm ---------- */
+p, li, .oe-card__text, .oe-feature__text, .oe-streak__hint, .oe-line__text, .oe-question__title span, .oe-check span, .oe-option { text-wrap: pretty; }
+.oe-modal p, .oe-modal h2, .done-screen p { text-wrap: balance; }
+.oe-feature__stats b, .oe-statline b, .oe-stat-strip b, .oe-nums { white-space: nowrap; }
+.oe-tabs--fill { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.oe-tabs--fill button { padding: 0 var(--space-2); }
+.oe-tabs--levels button b { font-weight: 700; }
+.oe-tabs--levels button span::before { content: " · "; }
+@media (max-width: 640px) {
+  .hero .row .oe-btn { flex: 1 1 100%; }
+  .oe-tabs--levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .oe-tabs--levels button { height: auto; min-height: 52px; padding: var(--space-2); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; }
+  .oe-tabs--levels button span { font-size: 12px; font-weight: 500; color: var(--ink-muted); }
+  .oe-tabs--levels button span::before { content: none; }
+  .oe-tabs--levels button[aria-pressed="true"] span { color: var(--ink); }
+  .player-prefs { display: none; }
+  .player-top__title b { font-size: 15px; }
+  .player-top__title span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .oe-line { grid-template-columns: 44px 1fr; gap: var(--space-2); }
+  .oe-modal { padding: var(--space-6); }
+  .oe-card--lg .oe-card__foot { gap: var(--space-3); }
+  .section-head { align-items: flex-start; }
+}
+
 </style>
 </head>
 <body>
@@ -721,13 +745,20 @@ const I18N = {
   }
 };
 const lang = () => (S.lang === "uk" ? "uk" : "en");
+/* typography: keep short words and numbers with their neighbour, so a line never ends on
+   "to", "в", "з" or starts with a lone "1". Works on plain text and on HTML text nodes. */
+const GLUE = /(^|[\s>(«„])(a|an|the|to|at|in|on|of|by|for|and|or|is|I|my|your|в|у|і|й|з|із|зі|до|від|на|за|по|не|та|а|о|що|як|для|без|це|ти|ви|я)\s+(?=[^\s<])/giu;
+function typo(s){
+  if (typeof s !== "string") return s;
+  return s.replace(GLUE, (m, pre, w) => pre + w + "\u00A0").replace(/\s+(\d{1,3}[.,:!?]?)(?=\s|$|<)/g, "\u00A0$1");
+}
 /* t("key", {vars}) — falls back to English, then to the key itself */
 function t(key, vars){
   let s = I18N[lang()][key];
   if (s === undefined) s = I18N.en[key];
   if (s === undefined) return key;
   if (vars) s = String(s).replace(/\{(\w+)\}/g, (m, k) => vars[k] !== undefined ? vars[k] : m);
-  return s;
+  return typo(s);
 }
 /* plural word for n: Ukrainian has three forms, English two */
 function pl(n, key){
@@ -1117,7 +1148,7 @@ const statusBadge = (lid) => {
   return {new:`<span class="oe-badge oe-badge--outline">${t("badgeNew")}</span>`, progress:`<span class="oe-badge oe-badge--progress">${t("badgeProgress")}</span>`, review:`<span class="oe-badge oe-badge--review">${t("badgeReview")}</span>`, done:`<span class="oe-badge oe-badge--done">${t("badgeDone")}</span>`}[status(lid)];
 };
 /* module description: Ukrainian title + outcome in UA, the outcome alone in EN */
-const moduleText = m => lang()==="uk" ? `${esc(m.uk)}. ${esc(m.outcome)}.` : `${esc(m.outcome)}.`;
+const moduleText = m => typo(lang()==="uk" ? `${esc(m.uk)}. ${esc(m.outcome)}.` : `${esc(m.outcome)}.`);
 const stageName = sg => lang()==="uk" ? `${sg.en} · ${sg.uk}` : sg.en;
 
 /* =========================================================
@@ -1217,7 +1248,7 @@ function renderHome(){
     cont = `<a class="oe-card oe-card--soft oe-card--lg" href="#lesson-${nx.id}" aria-label="${esc(label)}: ${esc(C.title)}">
       <div class="oe-card__body"><div class="oe-card__row"><div>
         <span class="oe-card__label">${t("nextLesson")} · ${t("module")} ${nx.m.n} · ${t("lesson")} ${nx.i+1}</span>
-        <h3 class="oe-card__title">${esc(C.title)}</h3><p class="oe-card__text">${esc(C.cando)}</p>
+        <h3 class="oe-card__title">${esc(C.title)}</h3><p class="oe-card__text">${typo(esc(C.cando))}</p>
         <p class="oe-card__voice">${t("voiceStart")}</p></div>
         <img class="oe-card__mascot" src="${LLAMA_SRC}" alt="" width="120" height="120"></div></div>
       <div class="oe-card__foot">
@@ -1261,12 +1292,12 @@ function renderHome(){
 function renderCourse(){
   const lv = LEVELS.find(l=>l.id===courseLevel);
   const lvName = lang()==="uk" ? `${lv.name} · ${lv.uk}` : lv.name;
-  const tabs = LEVELS.map(l=>`<button data-level="${l.id}" aria-pressed="${l.id===courseLevel}">${l.id} · ${l.name}</button>`).join("");
+  const tabs = LEVELS.map(l=>`<button data-level="${l.id}" aria-pressed="${l.id===courseLevel}"><b>${l.id}</b><span>${l.name}</span></button>`).join("");
   const stats = (last) => `<div class="oe-feature__stats"><div><b class="oe-nums">${lv.modules}</b><span>${t("modulesWord")}</span></div><div><b class="oe-nums">${lv.lessons}</b><span>${t("lessonsWord2")}</span></div><div><b class="oe-nums">${lv.hours}</b><span>${t("hoursStudy")}</span></div>${last}</div>`;
   let body;
   if (courseLevel === "A1"){
     body = `<section class="oe-feature" style="margin-top:var(--space-8)">
-        <div><span class="oe-kicker">A1 · ${lvName}</span><h2 class="oe-feature__title">${esc(loc(lv,"purpose"))}</h2><p class="oe-feature__text">${esc(loc(lv,"cando"))}</p></div>
+        <div><span class="oe-kicker">A1 · ${lvName}</span><h2 class="oe-feature__title">${esc(loc(lv,"purpose"))}</h2><p class="oe-feature__text">${typo(esc(loc(lv,"cando")))}</p></div>
         ${stats(`<div><b class="oe-nums is-accent">${lessonsCompleted()}</b><span>${t("lessonsCompleted")}</span></div>`)}
       </section>
       <section class="section"><div class="section-head"><h2 class="heading-lg">${t("modulesH")}</h2><span class="body-sm oe-muted">${t("modulesHint")}</span></div>
@@ -1279,7 +1310,7 @@ function renderCourse(){
         ${stats(`<div><b>${ICON.lock.replace('aria-hidden="true"','width="36" height="36" aria-hidden="true"')}</b><span>${t("afterPrev")}</span></div>`)}
       </section>`;
   }
-  return `<div class="spread"><div class="page-head" style="margin:0"><span class="oe-kicker">${t("courseProgram")}</span><h1 class="display-lg">${t("courseTitle")}</h1></div><div class="oe-tabs" role="group" aria-label="${esc(t("levels"))}">${tabs}</div></div>${body}`;
+  return `<div class="spread"><div class="page-head" style="margin:0"><span class="oe-kicker">${t("courseProgram")}</span><h1 class="display-lg">${t("courseTitle")}</h1></div><div class="oe-tabs oe-tabs--levels" role="group" aria-label="${esc(t("levels"))}">${tabs}</div></div>${body}`;
 }
 
 /* ---------- MODULE ---------- */
@@ -1291,7 +1322,7 @@ function renderModule(mid){
     const id = lessonId(m,i), av = isAvailable(id), st = status(id);
     const C = LESSON_CONTENT[id];
     const act = !av ? "" : st==="done"||st==="review" ? `<a class="oe-btn oe-btn--outline oe-btn--sm" href="#lesson-${id}">${t("stOpen")}</a>` : `<a class="oe-btn oe-btn--primary oe-btn--sm" href="#lesson-${id}">${st==="progress"?t("stContinue"):t("stStart")}</a>`;
-    return `<div class="oe-lesson-row ${av?"":"is-locked"}"><div><h3 class="oe-lesson-row__title"><span class="oe-nums">${t("lesson")} ${(m.n-1)*5+i+1}:</span> ${esc(title)}</h3><p class="oe-lesson-row__text">${esc(d)}</p>${C?`<p class="oe-lesson-row__meta">${esc(loc(C,"time"))} · ${C.skills.join(", ")}</p>`:""}</div><div class="oe-lesson-row__actions">${statusBadge(id)}${act}</div></div>`;
+    return `<div class="oe-lesson-row ${av?"":"is-locked"}"><div><h3 class="oe-lesson-row__title"><span class="oe-nums">${t("lesson")} ${(m.n-1)*5+i+1}:</span> ${esc(title)}</h3><p class="oe-lesson-row__text">${typo(esc(d))}</p>${C?`<p class="oe-lesson-row__meta">${esc(loc(C,"time"))} · ${C.skills.join(", ")}</p>`:""}</div><div class="oe-lesson-row__actions">${statusBadge(id)}${act}</div></div>`;
   }).join("");
   return `<a class="back-link" href="#course">${ICON.backArrow}${t("courseProgram")}</a>
   <div class="oe-card oe-card--soft oe-card--lg">
@@ -1409,8 +1440,8 @@ function renderLesson(lid){
     <header class="player-top"><div class="oe-wrap">
       <div class="player-top__bar">
         <a class="oe-icon-btn" href="#module-${m.id}" aria-label="${esc(t("closeLesson"))}">${ICON.close}</a>
-        <div class="player-top__title"><b>${esc(C.title)}</b><span class="body-sm oe-muted oe-nums">${t("leftAbout",{m:m.n, l:C.n, n:mins})}</span></div>
-        <div class="row" style="gap:var(--space-2)">${prefButtons()}</div>
+        <div class="player-top__title"><b title="${esc(C.title)}">${esc(C.title)}</b><span class="body-sm oe-muted oe-nums">${t("leftAbout",{m:m.n, l:C.n, n:mins})}</span></div>
+        <div class="row player-prefs" style="gap:var(--space-2)">${prefButtons()}</div>
       </div>
       <nav class="oe-stepper" aria-label="${esc(t("stages"))}">${stageBtns}</nav>
       <div class="player-stage oe-kicker">${stageName(curStage)} · ${t("stepOf",{a:st.step+1,b:C.steps.length})}</div>
@@ -1444,9 +1475,9 @@ function renderDone(lid, C, st){
 
 /* ---------- lesson step building blocks (all classes come from the design system) ---------- */
 const head = (s, kicker) => `<div class="step-head"><span class="oe-kicker">${kicker||STAGES.find(x=>x.id===s.stage).en+(lang()==="uk"?" · "+s.uk:"")}</span><h1 class="display-lg">${esc(s.en)}</h1></div>`;
-const instr = (en, uk) => `<div class="oe-instruction"><strong>${en}</strong>${uk?`<span>${uk}</span>`:""}</div>`;
+const instr = (en, uk) => `<div class="oe-instruction"><strong>${typo(en)}</strong>${uk?`<span>${typo(uk)}</span>`:""}</div>`;
 const helpBox = (txt) => `<details class="oe-help"><summary>${ICON.help}${tx("ifHard")}</summary><div>${txt}</div></details>`;
-const note = (html) => `<div class="oe-callout"><span class="oe-callout__icon">${ICON.bulb}</span><div>${html}</div></div>`;
+const note = (html) => `<div class="oe-callout"><span class="oe-callout__icon">${ICON.bulb}</span><div>${typo(html)}</div></div>`;
 const tick = (on) => `<span class="oe-tick ${on?"is-on":""}">${ICON.check}</span>`;
 const fbGood = (t, extra) => `<div class="oe-feedback oe-feedback--good"><strong>${t}</strong>${extra?`<span>${extra}</span>`:""}</div>`;
 const fbBad = (t, extra) => `<div class="oe-feedback oe-feedback--bad"><strong>${t}</strong>${extra?`<span>${extra}</span>`:""}</div>`;
@@ -1848,7 +1879,7 @@ function openOnboarding(edit){
     <h2 class="heading-md" id="onb-t">${edit?t("yourProfile"):t("welcome")}</h2>
     <p class="oe-muted">${edit?t("editText"):t("welcomeText")}</p>
     <div class="oe-field"><label for="onb-name">${t("nameLabel")}</label><input id="onb-name" maxlength="30" value="${esc(S.name)}" placeholder="Anna" autocomplete="given-name"></div>
-    <div class="oe-field"><label id="goal-l">${t("goalLabel")}</label><div class="oe-tabs" role="group" aria-labelledby="goal-l">${[10,15,30].map(g=>`<button type="button" data-goal="${g}" aria-pressed="${g===goal}">${g} ${t("minShort")}</button>`).join("")}</div></div>
+    <div class="oe-field"><label id="goal-l">${t("goalLabel")}</label><div class="oe-tabs oe-tabs--fill" role="group" aria-labelledby="goal-l">${[10,15,30].map(g=>`<button type="button" data-goal="${g}" aria-pressed="${g===goal}">${g} ${t("minShort")}</button>`).join("")}</div></div>
     <div class="row">${edit?`<button class="oe-btn oe-btn--outline" type="button" id="onb-cancel">${t("cancel")}</button>`:""}<button class="oe-btn oe-btn--primary" type="submit" style="flex:1">${edit?t("save"):t("startLearning")}</button></div>
   </form></div>`;
   const f = document.getElementById("onb");

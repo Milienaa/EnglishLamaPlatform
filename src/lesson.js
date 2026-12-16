@@ -1,9 +1,9 @@
 
 /* ---------- lesson step building blocks (all classes come from the design system) ---------- */
 const head = (s, kicker) => `<div class="step-head"><span class="oe-kicker">${kicker||STAGES.find(x=>x.id===s.stage).en+(lang()==="uk"?" · "+s.uk:"")}</span><h1 class="display-lg">${esc(s.en)}</h1></div>`;
-const instr = (en, uk) => `<div class="oe-instruction"><strong>${en}</strong>${uk?`<span>${uk}</span>`:""}</div>`;
+const instr = (en, uk) => `<div class="oe-instruction"><strong>${typo(en)}</strong>${uk?`<span>${typo(uk)}</span>`:""}</div>`;
 const helpBox = (txt) => `<details class="oe-help"><summary>${ICON.help}${tx("ifHard")}</summary><div>${txt}</div></details>`;
-const note = (html) => `<div class="oe-callout"><span class="oe-callout__icon">${ICON.bulb}</span><div>${html}</div></div>`;
+const note = (html) => `<div class="oe-callout"><span class="oe-callout__icon">${ICON.bulb}</span><div>${typo(html)}</div></div>`;
 const tick = (on) => `<span class="oe-tick ${on?"is-on":""}">${ICON.check}</span>`;
 const fbGood = (t, extra) => `<div class="oe-feedback oe-feedback--good"><strong>${t}</strong>${extra?`<span>${extra}</span>`:""}</div>`;
 const fbBad = (t, extra) => `<div class="oe-feedback oe-feedback--bad"><strong>${t}</strong>${extra?`<span>${extra}</span>`:""}</div>`;

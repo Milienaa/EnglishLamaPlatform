@@ -12,7 +12,7 @@ function openOnboarding(edit){
     <h2 class="heading-md" id="onb-t">${edit?t("yourProfile"):t("welcome")}</h2>
     <p class="oe-muted">${edit?t("editText"):t("welcomeText")}</p>
     <div class="oe-field"><label for="onb-name">${t("nameLabel")}</label><input id="onb-name" maxlength="30" value="${esc(S.name)}" placeholder="Anna" autocomplete="given-name"></div>
-    <div class="oe-field"><label id="goal-l">${t("goalLabel")}</label><div class="oe-tabs" role="group" aria-labelledby="goal-l">${[10,15,30].map(g=>`<button type="button" data-goal="${g}" aria-pressed="${g===goal}">${g} ${t("minShort")}</button>`).join("")}</div></div>
+    <div class="oe-field"><label id="goal-l">${t("goalLabel")}</label><div class="oe-tabs oe-tabs--fill" role="group" aria-labelledby="goal-l">${[10,15,30].map(g=>`<button type="button" data-goal="${g}" aria-pressed="${g===goal}">${g} ${t("minShort")}</button>`).join("")}</div></div>
     <div class="row">${edit?`<button class="oe-btn oe-btn--outline" type="button" id="onb-cancel">${t("cancel")}</button>`:""}<button class="oe-btn oe-btn--primary" type="submit" style="flex:1">${edit?t("save"):t("startLearning")}</button></div>
   </form></div>`;
   const f = document.getElementById("onb");

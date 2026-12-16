@@ -188,13 +188,20 @@ const I18N = {
   }
 };
 const lang = () => (S.lang === "uk" ? "uk" : "en");
+/* typography: keep short words and numbers with their neighbour, so a line never ends on
+   "to", "в", "з" or starts with a lone "1". Works on plain text and on HTML text nodes. */
+const GLUE = /(^|[\s>(«„])(a|an|the|to|at|in|on|of|by|for|and|or|is|I|my|your|в|у|і|й|з|із|зі|до|від|на|за|по|не|та|а|о|що|як|для|без|це|ти|ви|я)\s+(?=[^\s<])/giu;
+function typo(s){
+  if (typeof s !== "string") return s;
+  return s.replace(GLUE, (m, pre, w) => pre + w + "\u00A0").replace(/\s+(\d{1,3}[.,:!?]?)(?=\s|$|<)/g, "\u00A0$1");
+}
 /* t("key", {vars}) — falls back to English, then to the key itself */
 function t(key, vars){
   let s = I18N[lang()][key];
   if (s === undefined) s = I18N.en[key];
   if (s === undefined) return key;
   if (vars) s = String(s).replace(/\{(\w+)\}/g, (m, k) => vars[k] !== undefined ? vars[k] : m);
-  return s;
+  return typo(s);
 }
 /* plural word for n: Ukrainian has three forms, English two */
 function pl(n, key){
