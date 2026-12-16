@@ -93,8 +93,8 @@ function nextLesson(){
   return null;
 }
 const statusBadge = (lid) => {
-  if (!isAvailable(lid)) return `<span class="oe-badge">${t("badgeSoon")}</span>`;
-  return {new:`<span class="oe-badge oe-badge--outline">${t("badgeNew")}</span>`, progress:`<span class="oe-badge oe-badge--progress">${t("badgeProgress")}</span>`, review:`<span class="oe-badge oe-badge--review">${t("badgeReview")}</span>`, done:`<span class="oe-badge oe-badge--done">${t("badgeDone")}</span>`}[status(lid)];
+  if (!isAvailable(lid)) return "";   /* all lessons will be open: no "available / coming soon" labels */
+  return {new:"", progress:`<span class="oe-badge oe-badge--progress">${t("badgeProgress")}</span>`, review:`<span class="oe-badge oe-badge--review">${t("badgeReview")}</span>`, done:`<span class="oe-badge oe-badge--done">${t("badgeDone")}</span>`}[status(lid)];
 };
 /* module description: Ukrainian title + outcome in UA, the outcome alone in EN */
 const moduleText = m => typo(lang()==="uk" ? `${esc(m.uk)}. ${esc(m.outcome)}.` : `${esc(m.outcome)}.`);

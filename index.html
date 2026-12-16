@@ -689,7 +689,7 @@ const I18N = {
     courseTitle: "Від A1 до B1", levels: "Рівні", modulesWord: "модулів", lessonsWord2: "уроків", hoursStudy: "годин навчання", lessonsCompleted: "уроків пройдено",
     modulesH: "Модулі", modulesHint: "Оберіть модуль, щоб побачити уроки", checkpointsH: "Контрольні точки", checkpointsHint: "Граматика, лексика, аудіювання, читання, письмо й говоріння",
     opensLater: "Відкриється пізніше", mapSoon: "Детальна карта модулів готується", afterPrev: "відкриється після попереднього рівня",
-    moduleOf: "A1 · Модуль {n} з 12", lessonsDoneWord: "пройдено", hoursApprox: "години", levelWord: "рівень",
+    moduleOf: "A1 · Модуль {n}/12", lessonsDoneWord: "пройдено", hoursApprox: "години", levelWord: "рівень",
     checkpoint: "Контрольна точка", cpOpens: "Відкриється після проходження модулів {m}.",
     myWords: "Мій словник", wordsEmptyTitle: "Слова й фрази з уроків", emptyH: "Поки що порожньо",
     emptyText: "Слова додаються автоматично, коли ви проходите кроки зі словником в уроці. Потім система сама підкаже, коли їх повторити.",
@@ -712,7 +712,7 @@ const I18N = {
     editProfile: "Змінити ім'я та денну мету", resetProgress: "Скинути прогрес",
     syncCloud: "Прогрес збережено в акаунті", syncLocal: "Прогрес збережено в цьому браузері",
     closeLesson: "Закрити урок", leftAbout: "Модуль {m} · Урок {l} · залишилось близько {n} хв", stages: "Етапи уроку",
-    stepOf: "крок {a} з {b}", StepOf: "Крок {a} з {b}", stepsNav: "Кроки уроку",
+    stepOf: "крок {a}/{b}", StepOf: "Крок {a} з {b}", stepsNav: "Кроки уроку",
     back: "Назад", next: "Далі", toHome: "На головну", finishLesson: "Завершити урок",
     passedTitle: "Бар’єр подолано. Так тримати.", finishedTitle: "Урок завершено",
     passedText: "Чудова робота. Завтра приділіть 5 хвилин домашньому завданню та повторенню слів у словнику.",
@@ -1144,8 +1144,8 @@ function nextLesson(){
   return null;
 }
 const statusBadge = (lid) => {
-  if (!isAvailable(lid)) return `<span class="oe-badge">${t("badgeSoon")}</span>`;
-  return {new:`<span class="oe-badge oe-badge--outline">${t("badgeNew")}</span>`, progress:`<span class="oe-badge oe-badge--progress">${t("badgeProgress")}</span>`, review:`<span class="oe-badge oe-badge--review">${t("badgeReview")}</span>`, done:`<span class="oe-badge oe-badge--done">${t("badgeDone")}</span>`}[status(lid)];
+  if (!isAvailable(lid)) return "";   /* all lessons will be open: no "available / coming soon" labels */
+  return {new:"", progress:`<span class="oe-badge oe-badge--progress">${t("badgeProgress")}</span>`, review:`<span class="oe-badge oe-badge--review">${t("badgeReview")}</span>`, done:`<span class="oe-badge oe-badge--done">${t("badgeDone")}</span>`}[status(lid)];
 };
 /* module description: Ukrainian title + outcome in UA, the outcome alone in EN */
 const moduleText = m => typo(lang()==="uk" ? `${esc(m.uk)}. ${esc(m.outcome)}.` : `${esc(m.outcome)}.`);
