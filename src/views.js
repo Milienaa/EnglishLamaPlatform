@@ -196,21 +196,23 @@ function checkInfo(c){
   const passed = !!(S.checks && S.checks[c.id]);
   return {mods, total, done, passed, open: done>=total};
 }
-function checkCard(c){
+function checkCard(c, standalone){
   const k = checkInfo(c);
-  const when = c.final ? t("afterAll") : t("afterModules",{a:k.mods[0].n, b:k.mods[1].n});
+  const when = c.final ? t("checkAll") : t("checkModules",{a:k.mods[0].n, b:k.mods[1].n});
+  const label = standalone ? `${t("checkYourself")} · ${when}` : when;
   const state = k.passed ? `<span class="oe-badge oe-badge--done">${ICON.check} ${t("checkPassed")}</span>`
     : k.open ? `<button class="oe-btn oe-btn--primary oe-btn--sm" data-start-check="${esc(c.id)}">${t("checkStart")}</button>`
     : `<div class="grow stack-sm"><div class="oe-progress"><span style="width:${Math.round(k.done/k.total*100)}%"></span></div><span class="body-sm oe-muted oe-nums">${ICON.lock.replace('aria-hidden','class="oe-inline-icon" aria-hidden')} ${t("checkProgress",{a:k.done,b:k.total})}</span></div>`;
   return `<section class="oe-card oe-check-card ${k.open||k.passed?"is-open":""} ${c.final?"is-final":""}" aria-label="${esc(t("checkYourself"))}: ${esc(checkCan(c))}">
-    <div class="oe-card__body"><div class="oe-card__head"><span class="oe-card__label">${c.final?t("checkFinal"):t("checkYourself")}</span><img class="oe-check-card__llama" src="${LLAMA_SRC}" alt="" width="56" height="56"></div>
+    <div class="oe-card__body"><div class="oe-card__head"><span class="oe-card__label">${label}</span><img class="oe-check-card__llama" src="${LLAMA_SRC}" alt="" width="56" height="56"></div>
       <h3 class="oe-card__title">${typo(esc(checkCan(c)))}</h3>
-      <p class="oe-card__text">${typo(when)} · ${t("checkMeta")}</p></div>
+      <p class="oe-card__text">${t("checkMeta")}</p></div>
     <div class="oe-card__foot">${state}</div>
   </section>`;
 }
-/* modules with a check card after every two of them */
-const moduleGrid = () => `<div class="grid-cards grid-cards--course">${MODULES.map(m=>{ const c=CHECKPOINTS.find(x=>x.after===m.id); return moduleCard(m)+(c?checkCard(c):""); }).join("")}</div>`;
+/* modules grid, and the "Check yourself" cards as their own block */
+const moduleGrid = () => `<div class="grid-cards">${MODULES.map(moduleCard).join("")}</div>`;
+const checkGrid = () => `<div class="grid-cards grid-cards--checks">${CHECKPOINTS.map(c=>checkCard(c)).join("")}</div>`;
 function badgeList(){
   return `<div class="oe-badges">${CHECKPOINTS.map(c=>{ const p = !!(S.checks && S.checks[c.id]); return `<div class="oe-badge-item ${p?"is-earned":""}"><span class="oe-badge-item__disc"><img src="${LLAMA_SRC}" alt="" width="48" height="48"></span><span class="body-sm">${typo(esc(checkCan(c)))}</span></div>`; }).join("")}</div>`;
 }
@@ -301,7 +303,9 @@ function renderCourse(){
         ${stats(`<div><b class="oe-nums is-accent">${lessonsCompleted()}</b><span>${t("lessonsCompleted")}</span></div>`)}
       </section>
       <section class="section"><div class="section-head"><h2 class="heading-lg">${t("modulesH")}</h2><span class="body-sm oe-muted">${t("modulesHint")}</span></div>
-        ${moduleGrid()}</section>`;
+        ${moduleGrid()}</section>
+      <section class="section"><div class="section-head"><h2 class="heading-lg">${t("checkYourself")}</h2><span class="body-sm oe-muted">${t("checksHint")}</span></div>
+        ${checkGrid()}</section>`;
   } else {
     body = `<section class="oe-feature" style="margin-top:var(--space-8)">
         <div><span class="oe-kicker">${lv.id} · ${lvName}</span><h2 class="oe-feature__title">${esc(loc(lv,"purpose"))}</h2><p class="oe-feature__text">${esc(loc(lv,"cando"))}</p><div class="row" style="margin-top:var(--space-5)"><span class="oe-badge oe-badge--info">${t("mapSoon")}</span></div></div>
@@ -329,7 +333,7 @@ function renderModule(mid){
     <div class="oe-card__foot"><div class="oe-statline"><div><b class="oe-nums">5</b><span>${t("lessonsWord2")}</span></div><div><b class="oe-nums">${done}</b><span>${t("lessonsDoneWord")}</span></div><div><b class="oe-nums">~3</b><span>${t("hoursApprox")}</span></div><div><b>A1</b><span>${t("levelWord")}</span></div></div></div>
   </div>
   <div class="oe-lesson-list section" style="margin-top:var(--space-8)">${lessons}</div>
-  ${cp?`<div class="oe-check-row">${checkCard(cp)}</div>`:""}
+  ${cp?`<div class="oe-check-row">${checkCard(cp, true)}</div>`:""}
   <div class="spread" style="margin-top:var(--space-8)">
     ${m.n>1?`<a class="oe-btn oe-btn--outline oe-btn--sm" href="#module-m${m.n-1}">${ICON.backArrow}${t("module")} ${m.n-1}</a>`:"<span></span>"}
     ${m.n<12?`<a class="oe-btn oe-btn--outline oe-btn--sm" href="#module-m${m.n+1}">${t("module")} ${m.n+1}${ICON.arrow}</a>`:""}
