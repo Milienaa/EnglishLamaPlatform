@@ -10,7 +10,7 @@ function lessonGo(lid, i, markDone){
   if (markDone && !st.done[st.step]){ st.done[st.step] = true; markActive(); }
   st.step = Math.max(0, Math.min(C.steps.length-1, i));
   const sTo = C.steps[st.step];
-  if (sTo.words){ const n = addWords(sTo.words); if (n) toast(`+${n} у словник`); }
+  if (sTo.words){ const n = addWords(sTo.words); if (n) toast(tx("addedWords",{n})); }
   save(); TTS.stop(); enterAnim = true; render(); window.scrollTo(0,0);
 }
 function rerenderStep(lid){
@@ -28,6 +28,8 @@ document.addEventListener("click", e=>{
   const t = e.target.closest("button, a"); if (!t) return;
   const lid = curLesson();
   const d = t.dataset;
+  if (d.lang){ setLang(d.lang); return; }
+  if (d.themeSet){ setTheme(d.themeSet); return; }
   if (d.say !== undefined){ t.classList.add("is-playing"); TTS.say(d.say, {rate: d.rate?parseFloat(d.rate):.9, onend:()=>t.classList.remove("is-playing")}); return; }
   if (d.openModule){ openModules[d.openModule]=true; courseLevel="A1"; setTimeout(()=>{ const el=document.getElementById("mod-"+d.openModule); if(el) el.scrollIntoView({block:"start"}); },60); return; }
   if (d.level){ courseLevel=d.level; render(); return; }
@@ -74,7 +76,7 @@ document.addEventListener("click", e=>{
   }
   if (d.ml !== undefined){ document.querySelectorAll(".oe-match__item.is-selected").forEach(x=>x.classList.remove("is-selected")); matchSel=+d.ml; t.classList.add("is-selected"); return; }
   if (d.mr !== undefined){
-    if (matchSel===null){ toast("Спершу оберіть фразу ліворуч."); return; }
+    if (matchSel===null){ toast(tx("pickLeft")); return; }
     const m = EX(lid,"match",{pairs:{},mistakes:0});
     if (MATCH.key[matchSel] === +d.mr){ m.pairs[matchSel] = +d.mr; matchSel=null; save(); rerenderStep(lid); }
     else { m.mistakes++; save(); t.classList.add("is-error"); setTimeout(()=>t.classList.remove("is-error"),400); }
@@ -82,13 +84,13 @@ document.addEventListener("click", e=>{
   }
   if (d.speakA !== undefined){ const sp=EX(lid,"speak",{a:0,c:{}}); sp.a=Math.min(3,sp.a+1); save(); rerenderStep(lid); return; }
   if (d.timer !== undefined){
-    clearInterval(timerInt); let left=30; const el=document.getElementById("timer"); el.textContent="0:30"; t.textContent="Говоріть!";
-    timerInt=setInterval(()=>{ left--; el.textContent="0:"+String(left).padStart(2,"0"); if(left<=0){ clearInterval(timerInt); t.textContent="Ще раз"; toast("Час вийшов. Прослухайте свій запис."); } },1000);
+    clearInterval(timerInt); let left=30; const el=document.getElementById("timer"); el.textContent="0:30"; t.textContent=tx("speakNow");
+    timerInt=setInterval(()=>{ left--; el.textContent="0:"+String(left).padStart(2,"0"); if(left<=0){ clearInterval(timerInt); t.textContent=tx("again2"); toast(tx("timeUp")); } },1000);
     return;
   }
   if (d.rpStart !== undefined || d.rpNext !== undefined){ rpAdvance(); return; }
   if (d.playDialogue !== undefined){ playDialogue(); return; }
-  if (d.hideDialogue !== undefined){ const dl=document.getElementById("dlg"); dl.classList.toggle("is-hidden"); t.textContent = dl.classList.contains("is-hidden") ? "Показати текст" : "Сховати текст"; return; }
+  if (d.hideDialogue !== undefined){ const dl=document.getElementById("dlg"); dl.classList.toggle("is-hidden"); t.textContent = dl.classList.contains("is-hidden") ? tx("showText") : tx("hideText"); return; }
 });
 function playDialogue(){
   const lines = [...document.querySelectorAll("#dlg .oe-line")];
@@ -105,12 +107,12 @@ function rpAdvance(){
   rpIndex++;
   rows.forEach((r,i)=>r.classList.toggle("is-active", i===rpIndex));
   const ctl = document.getElementById("rp-controls");
-  if (rpIndex >= rows.length){ ctl.innerHTML = `<span class="oe-badge oe-badge--done">Розмову завершено</span><button class="oe-btn oe-btn--outline oe-btn--sm" data-rp-start>Ще раз</button>`; rpIndex=-1; return; }
+  if (rpIndex >= rows.length){ ctl.innerHTML = `<span class="oe-badge oe-badge--done">${tx("rpDone")}</span><button class="oe-btn oe-btn--outline oe-btn--sm" data-rp-start>${tx("again2")}</button>`; rpIndex=-1; return; }
   const row = rows[rpIndex];
   if (row.classList.contains("is-you")){
-    ctl.innerHTML = `<span class="body-sm"><b>Ваша репліка.</b> Скажіть її вголос.</span><button class="oe-btn oe-btn--primary oe-btn--sm" data-rp-next>Сказав(ла), далі</button>`;
+    ctl.innerHTML = `<span class="body-sm"><b>${tx("rpYourLine")}</b> ${tx("rpSayIt")}</span><button class="oe-btn oe-btn--primary oe-btn--sm" data-rp-next>${tx("rpNext")}</button>`;
   } else {
-    ctl.innerHTML = `<span class="body-sm oe-muted">Sam говорить...</span>`;
+    ctl.innerHTML = `<span class="body-sm oe-muted">${tx("rpSpeaking")}</span>`;
     let advanced = false; const next = () => { if(!advanced){ advanced=true; rpAdvance(); } };
     if (TTS.ok){ TTS.say(row.querySelector(".oe-line__text").textContent, {pitch:.85, rate:.85, alt:true, onend:()=>setTimeout(next,350)}); setTimeout(next, 6000); }
     else setTimeout(next, 1400);

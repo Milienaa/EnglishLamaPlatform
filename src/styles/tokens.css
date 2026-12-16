@@ -1,32 +1,40 @@
-/* Orchard English — generated from tokens.json */
+/* EnglishLama — Moonstone design tokens.
+   Six colour roles per theme: paper (background), surface, ink, ink-muted, accent, accent-soft.
+   Everything else (lines, sunken surfaces, hovers) is mixed from those six. The only extra value is
+   --brand-black: the logo is always shown white on black, in both themes. */
 :root, [data-theme="light"] {
-  --paper: #f8f8f1;
-  --surface: #ffffff;
-  --surface-sunken: #efeee6;
-  --ink: #191616;
-  --ink-muted: #6b6762;
-  --on-ink: #ffffff;
-  --on-fill: var(--ink);
-  --line: #e2e1d8;
-  --line-strong: #87837a;
-  --accent: #9772ff;
-  --accent-strong: #7048ec;
-  --accent-soft: #efe9ff;
-  --periwinkle: #7785ff;
-  --orange: #ff8c52;
-  --pink: #e770f0;
-  --lime: #ced11e;
-  --lime-soft: #f4f5d2;
-  --success: #2a7134;
-  --success-soft: #e2f3e1;
-  --danger: #b3342a;
-  --danger-soft: #fce4e1;
-  --feature-muted: #c9c5bf;
-  --feature-line: #3a3535;
-  --shadow-lift: 0 14px 30px -12px rgba(25, 22, 22, 0.35);
-  --shadow-float: 0 10px 30px rgba(25, 22, 22, 0.25);
+  color-scheme: light;
+  --paper: #F4F2EF;
+  --surface: #FCFCFA;
+  --ink: #2D2B28;
+  --ink-muted: #686662;
+  --accent: #A54564;
+  --accent-soft: #FDDFE5;
+  --on-accent: #FFFFFF;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171614;
+  --surface: #21201E;
+  --ink: #E9E8E5;
+  --ink-muted: #A6A4A1;
+  --accent: #E58DA5;
+  --accent-soft: #372428;
+  --on-accent: #171614;
 }
 :root {
+  --brand-black: #1D1D1B;
+  /* derived from the six roles */
+  --surface-sunken: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 13%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 55%, var(--paper));
+  --accent-hover: color-mix(in srgb, var(--accent) 86%, var(--ink));
+  --on-ink: var(--paper);
+  --on-fill: var(--ink);
+  --scrim: color-mix(in srgb, var(--brand-black) 55%, transparent);
+  --shadow-lift: 0 14px 30px -14px color-mix(in srgb, var(--brand-black) 30%, transparent);
+  --shadow-float: 0 10px 30px -8px color-mix(in srgb, var(--brand-black) 25%, transparent);
+
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -38,28 +46,30 @@
   --space-14: 56px;
   --radius-sm: 10px;
   --radius-md: 14px;
-  --radius-lg: 22px;
-  --radius-xl: 30px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
   --duration-fast: 150ms;
   --duration-base: 250ms;
   --duration-slow: 600ms;
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
   --font-display: Unbounded, "Arial Black", system-ui, sans-serif;
-  --font-body: Ubuntu, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "PT Serif", Georgia, "Times New Roman", serif;
   --font-phonetic: "Charis SIL", "Doulos SIL", "Noto Serif", "Times New Roman", serif;
 }
-.display-xl { font-family: var(--font-display); font-size: 54px; line-height: 58px; font-weight: 500; letter-spacing: -0.02em; }
-.display-lg { font-family: var(--font-display); font-size: 40px; line-height: 46px; font-weight: 500; letter-spacing: -0.015em; }
-.heading-lg { font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 500; letter-spacing: -0.01em; }
-.heading-md { font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 500; }
-.heading-sm { font-family: var(--font-display); font-size: 18px; line-height: 24px; font-weight: 500; }
-.number-lg { font-family: var(--font-display); font-size: 48px; line-height: 48px; font-weight: 500; }
+.display-xl { font-family: var(--font-display); font-size: 52px; line-height: 58px; font-weight: 600; letter-spacing: -0.02em; }
+.display-lg { font-family: var(--font-display); font-size: 38px; line-height: 44px; font-weight: 600; letter-spacing: -0.015em; }
+.heading-lg { font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.01em; }
+.heading-md { font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 600; }
+.heading-sm { font-family: var(--font-display); font-size: 18px; line-height: 24px; font-weight: 600; }
+.number-lg { font-family: var(--font-display); font-size: 48px; line-height: 48px; font-weight: 600; }
 .number-md { font-family: var(--font-display); font-size: 26px; line-height: 30px; font-weight: 600; }
-.label { font-family: var(--font-display); font-size: 14px; line-height: 18px; font-weight: 500; }
+.label { font-family: var(--font-body); font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .body-lg { font-family: var(--font-body); font-size: 18px; line-height: 28px; font-weight: 400; }
 .body { font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 400; }
-.body-strong { font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 500; }
+.body-strong { font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 600; }
 .body-sm { font-family: var(--font-body); font-size: 14px; line-height: 20px; font-weight: 400; }
-.caption { font-family: var(--font-body); font-size: 12px; line-height: 16px; font-weight: 500; }
+.caption { font-family: var(--font-body); font-size: 12px; line-height: 16px; font-weight: 600; }
+.tagline { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .ipa { font-family: var(--font-phonetic); font-size: 16px; line-height: 24px; font-weight: 400; }

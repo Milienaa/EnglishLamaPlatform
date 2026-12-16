@@ -1,13 +1,16 @@
 const LEVELS = [
   {id:"A1", name:"Beginner", uk:"Початковий", modules:12, lessons:60, hours:"60–80",
-   purpose:"Закласти основи щоденного спілкування.",
+   purpose:"Закласти основи щоденного спілкування.", purposeEn:"Build the foundations of everyday communication.",
+   candoEn:"Introduce yourself, ask and answer simple questions, share basic personal information, describe familiar people, things and places, talk about your daily routine and simple past events.",
    cando:"Представитися, ставити й відповідати на прості запитання, обмінюватися базовою особистою інформацією, описувати знайомих людей, речі й місця, говорити про розпорядок дня та прості події в минулому.",
    outcome:["Use familiar everyday expressions and basic phrases","Introduce yourself and others","Ask and answer questions about personal details","Interact simply when the other person speaks slowly and clearly"]},
   {id:"A2", name:"Elementary", uk:"Елементарний", modules:8, lessons:40, hours:"70–90",
-   purpose:"Розширити самостійне спілкування в знайомих ситуаціях.",
+   purpose:"Розширити самостійне спілкування в знайомих ситуаціях.", purposeEn:"Communicate more independently in familiar situations.",
+   candoEn:"Handle routine situations, describe experiences and plans, explain preferences, discuss everyday topics and understand the main point of simple, clear texts and audio.",
    cando:"Справлятися з типовими ситуаціями, описувати досвід і плани, пояснювати вподобання, обговорювати повсякденні теми та розуміти головне в простих, чітких текстах і аудіо."},
   {id:"B1", name:"Intermediate", uk:"Середній", modules:10, lessons:50, hours:"90–120",
-   purpose:"Розвинути більш самостійне та зв'язне мовлення.",
+   purpose:"Розвинути більш самостійне та зв'язне мовлення.", purposeEn:"Develop more independent and connected speech.",
+   candoEn:"Handle most situations while travelling, at work and at home, describe experiences and events, give reasons, express opinions and understand the main points of clear standard speech.",
    cando:"Справлятися з більшістю ситуацій у подорожах, на роботі та в побуті, описувати досвід і події, пояснювати причини, висловлювати думку та розуміти головне в чіткому стандартному мовленні."}
 ];
 
@@ -92,7 +95,7 @@ const CHECKPOINTS = [
   {id:"A1.3", after:"m6", cover:"M5–M6", evidence:"Food, Present Simple, jobs and routines"},
   {id:"A1.4", after:"m8", cover:"M7–M8", evidence:"Free time, questions, abilities and preferences"},
   {id:"A1.5", after:"m10", cover:"M9–M10", evidence:"Present Continuous, places, there is/are, was/were"},
-  {id:"A1 Final", after:"m12", cover:"M11–M12 + повторення", evidence:"Past Simple and integrated A1 communication"}
+  {id:"A1 Final", after:"m12", cover:"M11–M12 + повторення", coverEn:"M11–M12 + review", evidence:"Past Simple and integrated A1 communication"}
 ];
 
 const STAGES = [
@@ -124,7 +127,7 @@ const WORDS = {
 
 const L1 = {
   id:"a1-m1-l1", level:"A1", module:"m1", n:1,
-  title:"Hello! Nice to meet you.", time:"30–40 хв",
+  title:"Hello! Nice to meet you.", time:"30–40 хв", timeEn:"30–40 min",
   skills:["Speaking","Listening","Vocabulary","Pronunciation"],
   objectives:["greet someone in English","introduce yourself","ask someone their name","respond to a basic introduction","say goodbye naturally","understand a short basic introduction","pronounce common greetings clearly"],
   cando:"I can greet someone, introduce myself, ask their name, and have a short first conversation in English.",
@@ -196,10 +199,10 @@ const HOMEWORK = ["Review all greetings.","Say your introduction aloud three tim
 /* =========================================================
    STATE & SAVING
    ========================================================= */
-const LS_KEY = "orchard-english-v1";
+const LS_KEY = "englishlama-v1";
 const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 const addDays = (iso,n) => { const d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
-function freshState(){ return {v:1, name:"", goal:15, onboarded:false, updatedAt:0, days:{}, lessons:{}, words:{}}; }
+function freshState(){ return {v:1, lang:"en", theme:"dark", name:"", goal:15, onboarded:false, updatedAt:0, days:{}, lessons:{}, words:{}}; }
 let S = freshState();
 try { const raw = localStorage.getItem(LS_KEY); if (raw) S = Object.assign(freshState(), JSON.parse(raw)); } catch(e) {}
 
@@ -235,7 +238,7 @@ async function initCloud(){
       if (remote && (remote.updatedAt||0) > (S.updatedAt||0)){
         S = Object.assign(freshState(), JSON.parse(JSON.stringify(remote)));
         try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e) {}
-        render();
+        applyPrefs(); render();
       }
       cloud.on = true;
     } else if (S.updatedAt){ await pushCloud(); }
@@ -246,7 +249,7 @@ async function initCloud(){
 function updateSync(){
   document.querySelectorAll("[data-sync]").forEach(el => {
     el.classList.toggle("on", cloud.on);
-    el.querySelector("span").textContent = cloud.on ? "Прогрес збережено в акаунті" : "Прогрес збережено в цьому браузері";
+    el.querySelector("span").textContent = cloud.on ? t("syncCloud") : t("syncLocal");
   });
 }
 

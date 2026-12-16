@@ -1,4 +1,4 @@
-/* Orchard English — page layout only. Arranges design-system components; every value is a token. */
+/* EnglishLama — page layout only. Arranges design-system components; every value is a token. */
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .spread { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .stack-sm { display: flex; flex-direction: column; gap: var(--space-2); }
@@ -54,3 +54,4 @@ main.view { padding: var(--space-10) 0 110px; }
 .done-screen .oe-blocks { width: 200px; }
 .flash { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-5); }
 .plan-art { width: 140px; }
+.done-art { width: 200px; }
