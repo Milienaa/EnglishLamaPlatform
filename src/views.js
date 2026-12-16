@@ -109,7 +109,30 @@ let reviewSession = null;
 let enterAnim = true;
 const route = () => (location.hash||"#home").slice(1);
 function go(h){ if (location.hash === "#"+h) render(); else location.hash = h; }
-window.addEventListener("hashchange", ()=>{ TTS.stop(); enterAnim = true; render(); window.scrollTo(0,0); });
+/* where each module / lesson page was opened from, so "back" returns there (kept for the browser tab) */
+let navFrom = {};
+try { navFrom = JSON.parse(sessionStorage.getItem("englishlama-from") || "{}"); } catch(e) {}
+const isTop = r => ["home","course","words","progress"].includes(r);
+function rememberOrigin(from, to){
+  if (to.startsWith("module-")){
+    if (isTop(from)) navFrom[to] = from;
+    else if (from.startsWith("module-")) navFrom[to] = navFrom[from] || "course";   /* previous / next module keeps the origin */
+  } else if (to.startsWith("lesson-")){
+    if (isTop(from) || from.startsWith("module-")) navFrom[to] = from;
+  } else return;
+  try { sessionStorage.setItem("englishlama-from", JSON.stringify(navFrom)); } catch(e) {}
+}
+const backHref = (r, fallback) => "#" + (navFrom[r] || fallback);
+function backLabel(href){
+  const k = href.slice(1);
+  if (k.startsWith("module-")){ const m = MODULES.find(x=>x.id===k.slice(7)); return m ? `${t("module")} ${m.n}` : t("courseProgram"); }
+  return {home:t("navHome"), course:t("courseProgram"), words:t("navWords"), progress:t("navProgress")}[k] || t("courseProgram");
+}
+window.addEventListener("hashchange", e=>{
+  let from = "home"; try { from = (new URL(e.oldURL).hash || "#home").slice(1); } catch(err) {}
+  rememberOrigin(from, route());
+  TTS.stop(); enterAnim = true; render(); window.scrollTo(0,0);
+});
 
 function render(){
   applyPrefs();
@@ -272,7 +295,8 @@ function renderModule(mid){
     const act = !av ? "" : st==="done"||st==="review" ? `<a class="oe-btn oe-btn--outline oe-btn--sm" href="#lesson-${id}">${t("stOpen")}</a>` : `<a class="oe-btn oe-btn--primary oe-btn--sm" href="#lesson-${id}">${st==="progress"?t("stContinue"):t("stStart")}</a>`;
     return `<div class="oe-lesson-row ${av?"":"is-locked"}"><div><h3 class="oe-lesson-row__title"><span class="oe-nums">${t("lesson")} ${(m.n-1)*5+i+1}:</span> ${esc(title)}</h3><p class="oe-lesson-row__text">${typo(esc(d))}</p>${C?`<p class="oe-lesson-row__meta">${esc(loc(C,"time"))} · ${C.skills.join(", ")}</p>`:""}</div><div class="oe-lesson-row__actions">${statusBadge(id)}${act}</div></div>`;
   }).join("");
-  return `<a class="back-link" href="#course">${ICON.backArrow}${t("courseProgram")}</a>
+  const back = backHref("module-"+m.id, "course");
+  return `<a class="back-link" href="${back}">${ICON.backArrow}${backLabel(back)}</a>
   <div class="oe-card oe-card--soft oe-card--lg">
     <div class="oe-card__body"><div class="oe-card__head"><span class="oe-card__label">${t("moduleOf",{n:m.n})}</span>${MARK}</div><h1 class="oe-card__title">${esc(m.title)}</h1><p class="oe-card__text">${moduleText(m)}</p></div>
     <div class="oe-card__foot"><div class="oe-statline"><div><b class="oe-nums">5</b><span>${t("lessonsWord2")}</span></div><div><b class="oe-nums">${done}</b><span>${t("lessonsDoneWord")}</span></div><div><b class="oe-nums">~3</b><span>${t("hoursApprox")}</span></div><div><b>A1</b><span>${t("levelWord")}</span></div></div></div>
@@ -387,7 +411,7 @@ function renderLesson(lid){
   const html = `<div class="player">
     <header class="player-top"><div class="oe-wrap">
       <div class="player-top__bar">
-        <a class="oe-icon-btn" href="#module-${m.id}" aria-label="${esc(t("closeLesson"))}">${ICON.close}</a>
+        <a class="oe-icon-btn" href="${backHref("lesson-"+lid, "module-"+m.id)}" aria-label="${esc(t("closeLesson"))}">${ICON.close}</a>
         <div class="player-top__title"><b title="${esc(C.title)}">${esc(C.title)}</b><span class="body-sm oe-muted oe-nums">${t("leftAbout",{m:m.n, l:C.n, n:mins})}</span></div>
         <div class="row player-prefs" style="gap:var(--space-2)">${prefButtons()}</div>
       </div>
