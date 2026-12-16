@@ -520,10 +520,11 @@ main.view { padding: var(--space-10) 0 110px; }
 @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
 
 /* home */
-.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
+/* same columns as .home-row, so "Today's plan" sits exactly above the day streak card */
+.hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-6); align-items: center; }
 .hero p { max-width: 46ch; margin-top: var(--space-4); }
 .hero .row { margin-top: var(--space-6); }
-.hero-plan { display: grid; grid-template-columns: 1fr 140px; gap: var(--space-3); align-items: center; }
+.hero-plan { display: grid; grid-template-columns: 1fr 140px; gap: var(--space-3); align-items: center; padding: var(--space-5); }
 .hero-plan ul { display: flex; flex-direction: column; gap: var(--space-1); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
 .hero-plan li b { font-family: var(--font-display); font-weight: 600; margin-right: var(--space-1); }
 @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
