@@ -149,7 +149,7 @@ function shell(active, content){
       </div>
     </div></header>
     <main class="view" id="main"><div class="oe-wrap">${content}</div></main>
-    <footer class="oe-footer"><div class="oe-wrap oe-footer__inner"><span class="tagline">${t("tagline")}</span><span class="body-sm oe-muted">EnglishLama · A1 → B1</span></div></footer>
+    <footer class="oe-footer"><div class="oe-wrap oe-footer__inner"><span class="tagline">${t("tagline")}</span><span class="body-sm oe-muted">© ${new Date().getFullYear()} EnglishLama</span></div></footer>
     <nav class="oe-tabbar" aria-label="${esc(t("mainNav"))}">${nav.map(([k,l])=>`<a href="#${k}" ${active===k?'aria-current="page"':""}>${ICON[k]}${l}</a>`).join("")}</nav>`;
 }
 
