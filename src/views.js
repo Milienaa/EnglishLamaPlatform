@@ -260,7 +260,7 @@ function renderHome(){
       </div></a>`;
   }
   return `<section class="hero">
-    <div><h1 class="display-xl">${name?`${t("hi",{name})}<br>`:""}${t("heroTitle")}</h1>
+    <div><h1 class="display-xl hero-title">${name?`<span class="hero-hi">${t("hi",{name})}</span>`:""}<span>${t("heroTitle")}</span> <span class="hero-accent">${t("heroTitle2")}</span></h1>
       <p class="body-lg oe-muted">${t("heroText")}</p>
       <div class="row">${nx?`<a class="oe-btn oe-btn--primary" href="#lesson-${nx.id}">${nx.review?t("stReview"):S.lessons[nx.id]?t("continueStudy"):t("startFirst")}</a>`:""}<a class="oe-btn oe-btn--outline" href="#course">${t("courseProgram")}</a></div></div>
     <section class="oe-panel hero-plan" aria-label="${esc(t("planToday"))}">
