@@ -156,11 +156,10 @@ function shell(active, content){
 function moduleCard(m){
   const done = moduleDone(m);
   const dots = m.lessons.map((_,i)=>{ const s=status(lessonId(m,i)); return `<i class="${s==="done"?"is-done":s==="progress"||s==="review"?"is-progress":""}"></i>`; }).join("");
-  const ready = m.lessons.filter((_,i)=>isAvailable(lessonId(m,i))).length;
   return `<a class="oe-card" href="#module-${m.id}">
-    <div class="oe-card__body"><div class="oe-card__head"><span class="oe-card__label">${t("module")} ${m.n}</span>${ready?MARK:""}</div>
+    <div class="oe-card__body"><div class="oe-card__head"><span class="oe-card__label">${t("module")} ${m.n}</span></div>
       <h3 class="oe-card__title">${esc(m.title)}</h3><p class="oe-card__text">${moduleText(m)}</p></div>
-    <div class="oe-card__foot"><div class="oe-card__meta"><b class="oe-nums">${done}/5</b> ${t("lessonsOf")}<br>${ready?t("availableNow",{n:ready}):t("badgeSoon")}</div><span class="oe-dots" aria-hidden="true">${dots}</span><span class="oe-card__arrow">${ICON.arrow}</span></div>
+    <div class="oe-card__foot"><div class="oe-card__meta"><b class="oe-nums">${done}/5</b> ${t("lessonsOf")}</div><span class="oe-dots" aria-hidden="true">${dots}</span><span class="oe-card__arrow">${ICON.arrow}</span></div>
   </a>`;
 }
 
